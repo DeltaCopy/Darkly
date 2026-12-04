@@ -378,6 +378,17 @@
     <entry name="TerminalInactiveTint" type="Color">
       <default>255, 255, 255, 11</default>
     </entry>
+
+    <!-- Lighten text for dark color-schemes -->
+    <entry name="MenuBarTextLighter" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="ContextMenuTextLighter" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="ToolButtonTextLighter" type="Bool">
+      <default>false</default>
+    </entry>
   </group>
 
 </kcfg>

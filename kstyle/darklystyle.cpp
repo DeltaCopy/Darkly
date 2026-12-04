@@ -5613,7 +5613,15 @@ bool Style::drawToolButtonLabelControl(const QStyleOption *option, QPainter *pai
             textRole = QPalette::HighlightedText;
 
         painter->setFont(toolButtonOption->font);
-        drawItemText(painter, textRect, textFlags, palette, enabled, toolButtonOption->text, textRole);
+
+        if (_helper->isDarkTheme(palette) && StyleConfigData::toolButtonTextLighter()) {
+            auto pal(palette);
+            auto textColor(palette.color(QPalette::Text));
+            pal.setColor(QPalette::Text, textColor.lighter(200));
+            drawItemText(painter, textRect, textFlags, pal, enabled, toolButtonOption->text, QPalette::Text);
+        } else {
+            drawItemText(painter, textRect, textFlags, palette, enabled, toolButtonOption->text, textRole);
+        }
     }
 
     return true;
@@ -6009,7 +6017,14 @@ bool Style::drawMenuBarItemControl(const QStyleOption *option, QPainter *painter
 
         // render text
         const QPalette::ColorRole role = (useStrongFocus && sunken) ? QPalette::HighlightedText : QPalette::WindowText;
-        drawItemText(painter, textRect, textFlags, palette, enabled, menuItemOption->text, role);
+        if (_helper->isDarkTheme(palette) && StyleConfigData::menuBarTextLighter()) {
+            auto pal(palette);
+            auto textColor(pal.color(QPalette::Text));
+            pal.setColor(QPalette::Text, textColor.lighter(200));
+            drawItemText(painter, textRect, textFlags, pal, enabled, menuItemOption->text, QPalette::Text);
+        } else {
+            drawItemText(painter, textRect, textFlags, palette, enabled, menuItemOption->text, role);
+        }
 
         // render outline
         if (!useStrongFocus && (selected || sunken)) {
@@ -6222,7 +6237,16 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
         // render text
         const int textFlags(Qt::AlignVCenter | (reverseLayout ? Qt::AlignRight : Qt::AlignLeft) | _mnemonics->textFlags());
         textRect = option->fontMetrics.boundingRect(textRect, textFlags, text);
-        drawItemText(painter, textRect, textFlags, palette, enabled, text, role);
+
+        if (_helper->isDarkTheme(palette) && StyleConfigData::contextMenuTextLighter()) {
+            auto pal(palette);
+            auto textColor(pal.color(QPalette::Text));
+            // 100% lighter
+            pal.setColor(QPalette::Text, textColor.lighter(200));
+            drawItemText(painter, textRect, textFlags, pal, enabled, text, role);
+        } else {
+            drawItemText(painter, textRect, textFlags, palette, enabled, text, role);
+        }
 
         // render hover and focus
         if (!useStrongFocus && (selected || sunken)) {

@@ -154,6 +154,9 @@ StyleConfig::StyleConfig(QWidget *parent)
     connect(_fullOutline, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
     connect(_noOutline, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
     connect(_terminalInactiveTint, &KColorButton::changed, this, &StyleConfig::updateChanged);
+    connect(_menuBarTextLighter, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
+    connect(_toolButtonTextLighter, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
+    connect(_contextMenuTextLighter, &QAbstractButton::toggled, this, &StyleConfig::updateChanged);
 }
 
 //__________________________________________________________________
@@ -213,6 +216,9 @@ void StyleConfig::save()
     StyleConfigData::setFullOutline(_fullOutline->isChecked());
     StyleConfigData::setNoOutline(_noOutline->isChecked());
     StyleConfigData::setTerminalInactiveTint(_terminalInactiveTint->color());
+    StyleConfigData::setMenuBarTextLighter(_menuBarTextLighter->isChecked());
+    StyleConfigData::setToolButtonTextLighter(_toolButtonTextLighter->isChecked());
+    StyleConfigData::setContextMenuTextLighter(_contextMenuTextLighter->isChecked());
 
     StyleConfigData::self()->save();
 
@@ -359,7 +365,12 @@ void StyleConfig::updateChanged()
         modified = true;
     else if (_terminalInactiveTint->color() != StyleConfigData::terminalInactiveTint())
         modified = true;
-
+    else if (_menuBarTextLighter->isChecked() != StyleConfigData::menuBarTextLighter())
+        modified = true;
+    else if (_toolButtonTextLighter->isChecked() != StyleConfigData::toolButtonTextLighter())
+        modified = true;
+    else if (_contextMenuTextLighter->isChecked() != StyleConfigData::contextMenuTextLighter())
+        modified = true;
 
     if (_shadowSize->currentIndex() == 0) {
         _shadowColor->setEnabled(false);
@@ -495,6 +506,9 @@ void StyleConfig::load()
     _versionNumber->setText(DARKLY_VERSION_STRING);
     _tabsHeight->setValue(StyleConfigData::tabsHeight());
     _terminalInactiveTint->setColor(StyleConfigData::terminalInactiveTint());
+    _menuBarTextLighter->setChecked(StyleConfigData::menuBarTextLighter());
+    _toolButtonTextLighter->setChecked(StyleConfigData::toolButtonTextLighter());
+    _contextMenuTextLighter->setChecked(StyleConfigData::contextMenuTextLighter());
 }
 
 }

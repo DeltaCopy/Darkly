@@ -568,7 +568,7 @@
           <string>Uses the same menu item hover style as Breeze (lighter background)</string>
          </property>
          <property name="text">
-          <string>Use Breeze style menu item hover style</string>
+          <string>Use Breeze style menu item hover</string>
          </property>
         </widget>
        </item>

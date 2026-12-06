@@ -80,7 +80,7 @@
 #include <QQuickWindow>
 #endif
 
-// #include <QDebug>
+#include <QDebug>
 
 namespace DarklyPrivate
 {
@@ -6008,7 +6008,7 @@ bool Style::drawMenuBarItemControl(const QStyleOption *option, QPainter *painter
         const auto textRect = option->fontMetrics.boundingRect(rect, textFlags, menuItemOption->text);
 
         // render text
-        const QPalette::ColorRole role = (useStrongFocus && sunken) ? QPalette::HighlightedText : QPalette::WindowText;
+        const QPalette::ColorRole role = (useStrongFocus && (sunken || selected)) ? QPalette::HighlightedText : QPalette::WindowText;
         drawItemText(painter, textRect, textFlags, palette, enabled, menuItemOption->text, role);
 
         // render outline
@@ -6041,6 +6041,18 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
     const auto &rect(option->rect);
     const auto &palette(option->palette);
 
+    // store state
+    const State &state(option->state);
+    const bool enabled(state & State_Enabled);
+    const bool selected(enabled && (state & State_Selected));
+    const bool sunken(enabled && (state & (State_On | State_Sunken)));
+    const bool reverseLayout(option->direction == Qt::RightToLeft);
+    const bool useStrongFocus(StyleConfigData::menuItemDrawStrongFocus());
+
+    _animations->inputWidgetEngine().updateState(widget, AnimationHover, selected);
+    _animations->inputWidgetEngine().buttonAnimationMode(widget);
+    _animations->inputWidgetEngine().buttonOpacity(widget);
+
     // deal with separators
     if (menuItemOption->menuItemType == QStyleOptionMenuItem::Separator) {
         // normal separator
@@ -6061,32 +6073,24 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
         }
     }
 
-    // store state
-    const State &state(option->state);
-    const bool enabled(state & State_Enabled);
-    const bool selected(enabled && (state & State_Selected));
-    const bool sunken(enabled && (state & (State_On | State_Sunken)));
-    const bool reverseLayout(option->direction == Qt::RightToLeft);
-    const bool useStrongFocus(StyleConfigData::menuItemDrawStrongFocus());
-
-    _animations->inputWidgetEngine().updateState(widget, AnimationHover, selected);
-    _animations->inputWidgetEngine().buttonAnimationMode(widget);
-    _animations->inputWidgetEngine().buttonOpacity(widget);
-
     // render hover and focus
-
     const qreal radius = _helper->frameRadius(0, -1);
 
     if (StyleConfigData::breezeStyleMenuHover()) {
-        // Breeze style more lighter
+        // Breeze style more lighter with opacity
         if (useStrongFocus && (selected || sunken)) {
-            // const auto color = useStrongFocus ? _helper->focusColor(palette).darker(sunken ? 120 : 0) : _helper->separatorColor(palette);
             auto color = _helper->focusColor(palette);
             auto outlineColor = color;
+
             if (!sunken) {
                 // If not clicking, use the alphaColor
                 color = _helper->alphaColor(color, 0.3);
                 outlineColor = _helper->focusOutlineColor(palette);
+            }
+
+            if (!outlineColor.isValid()) {
+                painter->setPen(Qt::NoPen);
+            } else {
                 painter->setRenderHints(QPainter::Antialiasing);
                 painter->setBrush(color);
                 painter->setPen(outlineColor);
@@ -6173,6 +6177,11 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
 
         // icon mode
         QIcon::Mode mode;
+        // if (enabled) {
+        //     mode = sunken ? QIcon::Selected : QIcon::Normal;
+        // } else {
+        //     mode = QIcon::Disabled;
+        // }
 
         if (StyleConfigData::breezeStyleMenuHover()) {
             if (enabled) {
@@ -6269,6 +6278,7 @@ bool Style::drawMenuItemControl(const QStyleOption *option, QPainter *painter, c
 
         // render hover and focus
         if (!useStrongFocus && (selected || sunken)) {
+            qDebug() << "here2";
             QColor outlineColor;
             if (sunken)
                 outlineColor = _helper->focusColor(palette);

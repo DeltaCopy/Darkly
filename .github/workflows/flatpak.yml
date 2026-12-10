@@ -29,8 +29,8 @@ jobs:
           sudo apt install flatpak flatpak-builder git -y
       - name: Extract release tarball
         run: tar xvf ${{ inputs.cache-file-path }}
-      # - name: Flatpak remote-add flathub
-      #   run: sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - name: Flatpak remote-add flathub
+        run: sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       # - name: Flatpak build setup - QT6.9
       #   run: |
       #     sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT6_9_RUNTIME_VERSION }} -y

@@ -27,6 +27,8 @@ jobs:
           sudo apt update -y
           sudo apt dist-upgrade -y
           sudo apt install flatpak flatpak-builder git -y
+      - name: Extract release tarball
+        run: tar xvf ${{ inputs.cache-file-path }}
       - name: Flatpak remote-add flathub
         run: sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       # - name: Flatpak build setup - QT6.9

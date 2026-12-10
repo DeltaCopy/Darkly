@@ -23,7 +23,7 @@
       "sources": [
         {
           "type": "file",
-          "path": "darkly-$RELEASE_VERSION.tar.gz"
+          "path": "Darkly-$RELEASE_VERSION"
         }
       ]
     }

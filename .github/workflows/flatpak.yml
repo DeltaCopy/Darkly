@@ -75,4 +75,7 @@ jobs:
           name: darkly-flatpak
           path: |
             darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
+            darkly-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
+            darkly-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
+            darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
           retention-days: 1

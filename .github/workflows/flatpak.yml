@@ -29,36 +29,40 @@ jobs:
           sudo apt install flatpak flatpak-builder git -y
       - name: Extract release tarball
         run: tar xvf ${{ inputs.cache-file-path }}
-      - name: Flatpak remote-add flathub
-        run: sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-      - name: Flatpak build setup - QT6.9
+      # - name: Flatpak remote-add flathub
+      #   run: sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      # - name: Flatpak build setup - QT6.9
+      #   run: |
+      #     sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT6_9_RUNTIME_VERSION }} -y
+      #     sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_9_RUNTIME_VERSION }} -y
+      # - name: Flatpak build setup - QT6.10
+      #   run: |
+      #     sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT6_10_RUNTIME_VERSION }} -y
+      #     sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_10_RUNTIME_VERSION }} -y
+      # - name: Flatpak build setup - QT6.11
+      #   run: |
+      #     sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT6_11_RUNTIME_VERSION }} -y
+      #     sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_11_RUNTIME_VERSION }} -y
+      - name: Flatpak update manifests
         run: |
-          sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT6_9_RUNTIME_VERSION }} -y
-          sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_9_RUNTIME_VERSION }} -y
-      - name: Flatpak build setup - QT6.10
-        run: |
-          sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT6_10_RUNTIME_VERSION }} -y
-          sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_10_RUNTIME_VERSION }} -y
-      - name: Flatpak build setup - QT6.11
-        run: |
-          sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT6_11_RUNTIME_VERSION }} -y
-          sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_11_RUNTIME_VERSION }} -y
+          sed -i 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json
+          cat Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json
       - name: Flatpak build setup - QT5
         run: |
           sudo flatpak install org.kde.Sdk/x86_64/${{ env.QT5_RUNTIME_VERSION }} -y
           sudo flatpak install org.kde.Platform/x86_64/${{ env.QT5_RUNTIME_VERSION }} -y
-      - name: Flatpak build & bundle - QT6.9
-        run: |
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.9.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_9_RUNTIME_VERSION }}
-      - name: Flatpak build & bundle - QT6.10
-        run: |
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.10.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_10_RUNTIME_VERSION }}
-      - name: Flatpak build & bundle - QT6.11
-        run: |
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.11.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_11_RUNTIME_VERSION }}
+      # - name: Flatpak build & bundle - QT6.9
+      #   run: |
+      #     sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.9.json
+      #     sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_9_RUNTIME_VERSION }}
+      # - name: Flatpak build & bundle - QT6.10
+      #   run: |
+      #     sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.10.json
+      #     sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_10_RUNTIME_VERSION }}
+      # - name: Flatpak build & bundle - QT6.11
+      #   run: |
+      #     sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.11.json
+      #     sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_11_RUNTIME_VERSION }}
       - name: Flatpak build & bundle - QT5
         run: |
           sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json
@@ -68,9 +72,6 @@ jobs:
         with:
           name: darkly-flatpak
           path: |
-            darkly-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
-            darkly-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
-            darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
             darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
           retention-days: 1
       

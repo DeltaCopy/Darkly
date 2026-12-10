@@ -27,8 +27,6 @@ jobs:
           sudo apt update -y
           sudo apt dist-upgrade -y
           sudo apt install flatpak flatpak-builder git -y
-      - name: Extract release tarball
-        run: tar xvf ${{ inputs.cache-file-path }}
       - name: Flatpak remote-add flathub
         run: sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       # - name: Flatpak build setup - QT6.9
@@ -65,6 +63,7 @@ jobs:
       #     sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_11_RUNTIME_VERSION }}
       - name: Flatpak build & bundle - QT5
         run: |
+          ls -lart
           sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json
           sudo flatpak build-bundle local/ darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT5_RUNTIME_VERSION }}
       - name: Upload artifact

@@ -22,8 +22,8 @@
       ],
       "sources": [
         {
-          "type": "dir",
-          "path": "Darkly-$RELEASE_VERSION"
+          "type": "file",
+          "path": "darkly-$RELEASE_VERSION.tar.gz"
         }
       ]
     }

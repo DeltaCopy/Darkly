@@ -53,6 +53,10 @@ jobs:
           sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.9.json > org.kde.KStyle.Darkly6.9.json
           sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.10.json > org.kde.KStyle.Darkly6.10.json
           sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.11.json > org.kde.KStyle.Darkly6.11.json
+      - name: Flatpak build & bundle - QT5
+        run: |
+          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly5.json
+          sudo flatpak build-bundle local/ darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT5_RUNTIME_VERSION }}
       - name: Flatpak build & bundle - QT6.9
         run: |
           sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly6.9.json
@@ -65,11 +69,6 @@ jobs:
         run: |
           sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache flatpak/org.kde.KStyle.Darkly6.11.json
           sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_11_RUNTIME_VERSION }}
-      - name: Flatpak build & bundle - QT5
-        run: |
-          ls -lart
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly5.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT5_RUNTIME_VERSION }}
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.1
         with:

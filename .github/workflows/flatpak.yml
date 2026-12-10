@@ -45,7 +45,7 @@ jobs:
       #     sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_11_RUNTIME_VERSION }} -y
       - name: Flatpak update manifests
         run: |
-          sed -i 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json
+          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json > org.kde.KStyle.Darkly5.json
           cat Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json
       - name: Flatpak build setup - QT5
         run: |
@@ -66,7 +66,7 @@ jobs:
       - name: Flatpak build & bundle - QT5
         run: |
           ls -lart
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json
+          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly5.json
           sudo flatpak build-bundle local/ darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT5_RUNTIME_VERSION }}
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.1

@@ -133,6 +133,13 @@
       <default>0</default>
     </entry>
 
+    <!-- scrollbar side padding -->
+    <entry name="ScrollBarSliderPadding" type="Int">
+      <default>21</default>
+       <min>0</min>
+       <max>25</max>
+    </entry>
+
     <!-- mnemonics -->
     <entry name="MnemonicsMode" type="Enum">
       <choices>

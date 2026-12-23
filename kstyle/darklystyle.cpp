@@ -1137,7 +1137,11 @@ int Style::pixelMetric(PixelMetric metric, const QStyleOption *option, const QWi
 
     // scrollbars
     case PM_ScrollBarExtent:
-        return Metrics::ScrollBar_Extend;
+        if (StyleConfigData::scrollBarSliderPadding() != Metrics::ScrollBar_Extend) {
+            return int(StyleConfigData::scrollBarSliderPadding() * 2 + 1);
+        } else {
+            return Metrics::ScrollBar_Extend;
+        }
     case PM_ScrollBarSliderMin:
         return Metrics::ScrollBar_MinSliderHeight;
 

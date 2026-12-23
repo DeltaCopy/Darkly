@@ -90,6 +90,7 @@ StyleConfig::StyleConfig(QWidget *parent)
     connect(_lineEditFocusAnimation, SIGNAL(currentIndexChanged(int)), SLOT(updateChanged()));
     connect(_scrollBarAddLineButtons, SIGNAL(currentIndexChanged(int)), SLOT(updateChanged()));
     connect(_scrollBarSubLineButtons, SIGNAL(currentIndexChanged(int)), SLOT(updateChanged()));
+    connect(_scrollBarSliderPadding, SIGNAL(valueChanged(int)), _scrollBarSliderPadding, SLOT(setValue(int)));
     connect(_windowDragMode, SIGNAL(currentIndexChanged(int)), SLOT(updateChanged()));
     connect(_menuOpacity, &QAbstractSlider::valueChanged, this, &StyleConfig::updateChanged);
     connect(_menuOpacity, SIGNAL(valueChanged(int)), _menuOpacitySpinBox, SLOT(setValue(int)));
@@ -172,6 +173,7 @@ void StyleConfig::save()
     StyleConfigData::setMnemonicsMode(_mnemonicsMode->currentIndex());
     StyleConfigData::setScrollBarAddLineButtons(_scrollBarAddLineButtons->currentIndex());
     StyleConfigData::setScrollBarSubLineButtons(_scrollBarSubLineButtons->currentIndex());
+    StyleConfigData::setScrollBarSliderPadding(_scrollBarSliderPadding->value());
     StyleConfigData::setAnimationsEnabled(_animationsEnabled->isChecked());
     StyleConfigData::setTabBarDrawCenteredTabs(_tabBarDrawCenteredTabs->isChecked());
     StyleConfigData::setAnimationsDuration(_animationsDuration->value());
@@ -267,6 +269,8 @@ void StyleConfig::updateChanged()
     else if (_scrollBarAddLineButtons->currentIndex() != StyleConfigData::scrollBarAddLineButtons())
         modified = true;
     else if (_scrollBarSubLineButtons->currentIndex() != StyleConfigData::scrollBarSubLineButtons())
+        modified = true;
+    else if (_scrollBarSliderPadding->value() != StyleConfigData::scrollBarSliderPadding())
         modified = true;
     else if (_animationsEnabled->isChecked() != StyleConfigData::animationsEnabled())
         modified = true;
@@ -402,6 +406,7 @@ void StyleConfig::load()
     _mnemonicsMode->setCurrentIndex(StyleConfigData::mnemonicsMode());
     _scrollBarAddLineButtons->setCurrentIndex(StyleConfigData::scrollBarAddLineButtons());
     _scrollBarSubLineButtons->setCurrentIndex(StyleConfigData::scrollBarSubLineButtons());
+    _scrollBarSliderPadding->setValue(StyleConfigData::scrollBarSliderPadding());
     _animationsEnabled->setChecked(StyleConfigData::animationsEnabled());
     _animationsDuration->setValue(StyleConfigData::animationsDuration());
     _lineEditFocusAnimation->setCurrentIndex(StyleConfigData::lineEditFocusAnimation());
